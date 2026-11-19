@@ -1,0 +1,20 @@
+# Copyright (c) 2026 The Brave Authors. All rights reserved.
+# This Source Code Form is subject to the terms of the Mozilla Public
+# License, v. 2.0. If a copy of the MPL was not distributed with this file,
+# You can obtain one at https://mozilla.org/MPL/2.0/.
+
+substitutions:
+  - description: Import peek
+    add_import:
+      import: //brave/components/peek/buildflags/buildflags.gni
+
+  - description: Add deps to peek
+    append_to_target:
+      target: 'renderer'
+      code: |2-
+        deps += [ "//brave/components/peek/buildflags" ]
+        if (enable_peek) {
+          deps += [ 
+            "//brave/components/peek/common" 
+          ]
+        }

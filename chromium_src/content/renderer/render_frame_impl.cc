@@ -3,24 +3,30 @@
  * License, v. 2.0. If a copy of the MPL was not distributed with this file,
  * You can obtain one at https://mozilla.org/MPL/2.0/. */
 
-#include "build/build_config.h"
-#include "third_party/blink/public/web/web_local_frame.h"
+#include "brave/components/peek/buildflags/buildflags.h"
+#include "url/gurl.h"
 
-#if BUILDFLAG(IS_ANDROID)
-#define BRAVE_RENDER_FRAME_IMPL_SHOULD_USE_USER_AGENT_OVERRIDE
-#else
-// clang-format off
-#define BRAVE_RENDER_FRAME_IMPL_SHOULD_USE_USER_AGENT_OVERRIDE \
-    return true;                                               \
-  if (false)                                                   \
-// clang-format on
+#if BUILDFLAG(ENABLE_PEEK)
+#include "brave/components/peek/common/features.h"
 #endif
 
-#define CreateProvisional(...)    \
-  CreateProvisional(__VA_ARGS__); \
-  web_frame->SetOriginForClearWindowNameCheck(replicated_state->origin)
+namespace content {
+namespace {
+
+// While Peek is enabled, Alt+click on an http(s) link goes to the browser as a
+// save-to-disk open instead of starting the download here, so that the browser
+// can open the link in Peek. If the request is not allowed to open in Peek,
+// Browser will start the download itself. Peek is desktop-only.
+bool ShouldOpenDownloadInPeek(const GURL& url) {
+#if BUILDFLAG(ENABLE_PEEK)
+  return base::FeatureList::IsEnabled(peek::features::kBravePeek) &&
+         url.SchemeIsHTTPOrHTTPS();
+#else
+  return false;
+#endif
+}
+
+}  // namespace
+}  // namespace content
 
 #include <content/renderer/render_frame_impl.cc>
-#undef BRAVE_RENDER_FRAME_IMPL_SHOULD_USE_USER_AGENT_OVERRIDE
-
-#undef CreateProvisional

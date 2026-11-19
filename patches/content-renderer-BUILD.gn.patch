@@ -1,0 +1,25 @@
+diff --git a/content/renderer/BUILD.gn b/content/renderer/BUILD.gn
+index 59cebec9f9f8f82a50a2b7938d22e176c0c60256..fdb0360d1b8c9112c197acfefc4c0762937230b9 100644
+--- a/content/renderer/BUILD.gn
++++ b/content/renderer/BUILD.gn
+@@ -2,6 +2,7 @@
+ # Use of this source code is governed by a BSD-style license that can be
+ # found in the LICENSE file.
+ 
++import("//brave/components/peek/buildflags/buildflags.gni")
+ import("//build/config/cast.gni")
+ import("//build/config/ui.gni")
+ import("//components/vrp_flags/features.gni")
+@@ -421,6 +422,12 @@ target(link_target_type, "renderer") {
+       "//components/vrp_flags:mojom",
+     ]
+   }
++  deps += [ "//brave/components/peek/buildflags" ]
++  if (enable_peek) {
++    deps += [ 
++      "//brave/components/peek/common" 
++    ]
++  }
+ }
+ 
+ # See comment at the top of //content/BUILD.gn for how this works.

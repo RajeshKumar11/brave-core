@@ -1,0 +1,4 @@
+include_rules = [
+  "+brave/components/peek/buildflags",
+  "+brave/components/peek/common",
+]
