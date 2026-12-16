@@ -1,11 +1,11 @@
 diff --git a/components/permissions/android/permission_prompt/permission_dialog_delegate.cc b/components/permissions/android/permission_prompt/permission_dialog_delegate.cc
-index 56f5e69cf9dfdb29720dd28e3f5c2a225ff861fc..4ef212e388b9cc8f31cc76c55bcdd1172d0f099f 100644
+index 173d0dd0f3991b9f256a2ef089cb6abc73d2af4a..68806e0539625f9aa9f487701e4ae001a2f88936 100644
 --- a/components/permissions/android/permission_prompt/permission_dialog_delegate.cc
 +++ b/components/permissions/android/permission_prompt/permission_dialog_delegate.cc
 @@ -61,6 +61,7 @@ void PermissionDialogJavaDelegate::CreateJavaDelegate(
  void PermissionDialogJavaDelegate::CreateDialog(
      content::WebContents* web_contents) {
-   JNIEnv* env = base::android::AttachCurrentThread();
+   JNIEnv* env = jni_zero::AttachCurrentThread();
 +  BRAVE_PERMISSION_DIALOG_PRE_CREATE_DIALOG
    // Send the Java delegate to the Java PermissionDialogController for display.
    // When the Java delegate is no longer needed it will in turn reset the native
