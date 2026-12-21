@@ -1,0 +1,16 @@
+diff --git a/content/browser/renderer_host/navigation_request.h b/content/browser/renderer_host/navigation_request.h
+index 6f93732bbc953d191a7ddf850e8eb14ff678a2f0..7313927b95f3c1d66b9e66b20dc2dea474bd70b4 100644
+--- a/content/browser/renderer_host/navigation_request.h
++++ b/content/browser/renderer_host/navigation_request.h
+@@ -2059,6 +2059,11 @@ class CONTENT_EXPORT NavigationRequest
+   // - Updated upon each server redirect.
+   StoragePartition* GetTargetStoragePartition() const;
+ 
++  // Returns what `ConsumeBypassRedirectChecksForNextRedirect()` would,
++  // leaving any pending authorization in place.
++  bool HasBypassRedirectChecksForNextRedirect(const GURL& from_url,
++                                              const GURL& target_url);
++
+  private:
+   friend class NavigationRequestTest;
+   FRIEND_TEST_ALL_PREFIXES(NavigationRequestTest, SanitizeRedirectsForCommit);
