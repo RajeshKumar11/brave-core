@@ -1461,21 +1461,31 @@ void BraveWalletService::OnGetImportInfo(
     return;
   }
 
-  bool is_valid_mnemonic = keyring_service_->RestoreWalletSync(
-      info->mnemonic, new_password, info->is_legacy_crypto_wallets);
-  if (!is_valid_mnemonic) {
+  const int extra_eth_accounts = info->number_of_accounts > 1
+                                    ? info->number_of_accounts - 1
+                                    : 0;
+  keyring_service_->RestoreWallet(
+      info->mnemonic, new_password, info->is_legacy_crypto_wallets,
+      base::BindOnce(&BraveWalletService::OnImportWalletRestored,
+                     weak_ptr_factory_.GetWeakPtr(), extra_eth_accounts,
+                     std::move(callback)));
+}
+
+void BraveWalletService::OnImportWalletRestored(
+    int extra_eth_accounts,
+    base::OnceCallback<void(bool, const std::optional<std::string>&)> callback,
+    bool success) {
+  if (!success) {
     std::move(callback).Run(
         false, l10n_util::GetStringUTF8(IDS_WALLET_INVALID_MNEMONIC_ERROR));
     return;
   }
-  if (info->number_of_accounts > 1) {
-    keyring_service_->AddAccountsWithDefaultName(mojom::CoinType::ETH,
-                                                 mojom::KeyringId::kDefault,
-                                                 info->number_of_accounts - 1);
+  if (extra_eth_accounts > 0) {
+    keyring_service_->AddAccountsWithDefaultName(
+        mojom::CoinType::ETH, mojom::KeyringId::kDefault, extra_eth_accounts);
   }
 
   // Only register the component if the import is successful.
-  CHECK(is_valid_mnemonic);
   WalletDataFilesInstaller::GetInstance()
       .MaybeRegisterWalletDataFilesComponentOnDemand(base::BindOnce(
           [](base::OnceCallback<void(bool, const std::optional<std::string>&)>

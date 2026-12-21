@@ -26,6 +26,8 @@ static_library("browser") {
     "asset_ratio_response_parser.h",
     "asset_ratio_service.cc",
     "asset_ratio_service.h",
+    "async_keyrings_creator.cc",
+    "async_keyrings_creator.h",
     "bip39.cc",
     "bip39.h",
     "bitcoin/bitcoin_block_tracker.cc",
@@ -724,6 +726,7 @@ source_set("unit_tests") {
   sources = [
     "account_discovery_manager_unittest.cc",
     "account_resolver_delegate_impl_unittest.cc",
+    "async_keyrings_creator_unittest.cc",
     "bip39_unittest.cc",
     "bitcoin/bitcoin_block_tracker_unittest.cc",
     "bitcoin/bitcoin_hd_keyring_unittest.cc",

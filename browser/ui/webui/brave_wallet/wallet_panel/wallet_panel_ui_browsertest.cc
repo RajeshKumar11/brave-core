@@ -6,6 +6,7 @@
 #include "brave/browser/ui/webui/brave_wallet/wallet_panel/wallet_panel_ui.h"
 
 #include <memory>
+#include <optional>
 #include <string>
 #include <string_view>
 #include <tuple>
@@ -331,8 +332,10 @@ class WalletPanelUIBrowserTest : public InProcessBrowserTest {
     // download a restrictions list that doesn't exist.
     WalletDataFilesInstaller::GetInstance().Reset();
 
-    brave_wallet_service()->keyring_service()->CreateWallet("password_123",
-                                                            base::DoNothing());
+    base::test::TestFuture<const std::optional<std::string>&> create_future;
+    brave_wallet_service()->keyring_service()->CreateWallet(
+        "password_123", create_future.GetCallback());
+    ASSERT_TRUE(create_future.Get());
 
     SetEthChainIdInterceptor(
         {GURL(kSomeEndpoint), brave_wallet_service()
