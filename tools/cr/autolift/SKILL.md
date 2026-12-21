@@ -187,12 +187,11 @@ commit body and in the report. Then carry on.
   patch. The hook refuses a `fixup!`, `amend!` or `squash!` of that commit, or
   of any pinned commit. The exception is a patch that a later commit adds (a fix
   picked from a newer branch that adds the yaml) or writes the stale lines into
-  (cr159: a rebase resolution that kept a class's old name in a plaster commit's
-  patch): fix up that commit, or the squash moves the change before the file
-  exists (modify/delete), or before the commit that undoes it. Never fix up an
-  "Update patches" or "Updated strings" commit: those are regenerated, and
-  `--discard-regen-changes` drops them, fixups included. A fix that changes the
-  yaml is an ordinary culprit fix.
+  (cr159: a class's old name kept by a rebase): fix up that commit, or the
+  squash moves the change before the file exists (modify/delete), or before the
+  commit that undoes it. Never fix up an "Update patches" or "Updated strings"
+  commit: those are regenerated, and `--discard-regen-changes` drops them,
+  fixups included. A fix that changes the yaml is an ordinary culprit fix.
 - Anything under `tools/cr/codehealth/` (the trackers, Tooling TODOs included,
   their `SKILL.md` and the tools there) is committed with the message
   `Version CodeHealth tracker`.
@@ -275,8 +274,7 @@ commit body and in the report. Then carry on.
   calls (no build step checks those strings) and Brave's disabled origin trials
   (`chromium_src/third_party/blink/common/origin_trials/origin_trials.cc`).
   `git grep -w <Name>` before committing, with the feature's string name, not
-  the C++ constant: `-w kEnterpriseReleaseNotes` doesn't match
-  `X("EnterpriseReleaseNotes")`.
+  the C++ constant: `-w kFoo` doesn't match `X("Foo")`.
 - Pin a Blink runtime feature that has a `base::Feature` (a
   `runtime_enabled_features.json5` entry without `base_feature: "none"`) with
   the json5 plaster's `set_blink_runtime_enabled_feature_state`. It marks the
@@ -1364,9 +1362,9 @@ patch whose hunks upstream already has.
   those whole, and the revert with them. In the middle of a rebase, commit it
   after the rebase, or pass `--force-commit-hook`, as the hook otherwise leaves
   the message alone. When the rebase stops on the backport's patch in an "Update
-  patches" commit, take that commit's side (`git checkout --theirs`) and
-  continue: it is upstream's file without the backport, so the revert then
-  changes only the yaml.
+  patches" or "Apply-fixed" commit, take that commit's side
+  (`git checkout --theirs`) and continue: it is upstream's file without the
+  backport, so the revert then changes only the yaml.
 
 ### Moves and renames
 
@@ -1562,9 +1560,10 @@ made non-static throws `IncompatibleClassChangeError` (cr161): plaster it.
 
 When upstream changes the constructor of a class Brave's bytecode adapters
 replace with a subclass (`super(` "cannot be applied to given types" in a
-`Brave*.java`), change the subclass's signature to match, and the class pair's
-`constructorsMatch` list in `android/javatests/.../BytecodeTest.java`: no build
-step checks it.
+`Brave*.java`), match the subclass's signature, and the pair's
+`constructorsMatch` in `android/javatests/.../BytecodeTest.java`, which no build
+step checks; add a missing one, with `<init>(...);` keep rules in
+`apk_for_test.flags` (cr162).
 
 ## Report
 
