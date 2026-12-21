@@ -78,6 +78,7 @@ SponsoredSitesProvider::SponsoredSitesProvider(
     ntp_background_images_service_observation_.Observe(
         background_images_service_);
   }
+  history_service_observation_.Observe(&history_service);
 }
 
 SponsoredSitesProvider::~SponsoredSitesProvider() = default;
@@ -117,6 +118,27 @@ void SponsoredSitesProvider::OnSponsoredSitesDataDidUpdate() {
   if (updated_callback_) {
     updated_callback_.Run();
   }
+}
+
+void SponsoredSitesProvider::OnHistoryDeletions(
+    history::HistoryService* /*history_service*/,
+    const history::DeletionInfo& deletion_info) {
+  if (deletion_info.is_from_expiration() || genuine_visit_domains_.empty()) {
+    return;
+  }
+
+  genuine_visit_domains_.clear();
+
+  // Observers refetch the sites, which queries history again for visits that
+  // remain.
+  if (updated_callback_) {
+    updated_callback_.Run();
+  }
+}
+
+void SponsoredSitesProvider::HistoryServiceBeingDeleted(
+    history::HistoryService* /*history_service*/) {
+  history_service_observation_.Reset();
 }
 
 bool SponsoredSitesProvider::IsEligible() const {
