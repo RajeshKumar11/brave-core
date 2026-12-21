@@ -1,8 +1,8 @@
 diff --git a/chrome/browser/profiles/profile.h b/chrome/browser/profiles/profile.h
-index 220bd65a59e6c6cdbd551bb260bfa188ed668c71..cacf0d6d01e8b8a5c74554d5cf94fde4fda84c16 100644
+index 604ee86759a8a71af6c00e932b4fd504c5acefc8..dab7246ac9b175ba0e9f59f96c93d72410ff0a06 100644
 --- a/chrome/browser/profiles/profile.h
 +++ b/chrome/browser/profiles/profile.h
-@@ -148,7 +148,13 @@ class Profile : public content::BrowserContext {
+@@ -149,7 +149,13 @@ class Profile : public content::BrowserContext {
      std::string Serialize() const;
  #endif
  
@@ -16,7 +16,7 @@ index 220bd65a59e6c6cdbd551bb260bfa188ed668c71..cacf0d6d01e8b8a5c74554d5cf94fde4
      friend std::ostream& operator<<(std::ostream& out,
                                      const OTRProfileID& profile_id);
  
-@@ -539,6 +545,9 @@ class Profile : public content::BrowserContext {
+@@ -540,6 +546,9 @@ class Profile : public content::BrowserContext {
      lifecycle_state_ = lifecycle_state;
    }
  

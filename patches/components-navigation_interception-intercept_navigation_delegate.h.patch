@@ -1,5 +1,5 @@
 diff --git a/components/navigation_interception/intercept_navigation_delegate.h b/components/navigation_interception/intercept_navigation_delegate.h
-index 1f153c4f5a5c27595e735038eeb8efc1098ae1d3..3f312d389fcb6713274de9665c2e2fd6eb093a6d 100644
+index dfd568172e3232864d20e8785b19f464954a9c59..d3086186b694dacc9f3b9ef9a563292b9a9554b5 100644
 --- a/components/navigation_interception/intercept_navigation_delegate.h
 +++ b/components/navigation_interception/intercept_navigation_delegate.h
 @@ -82,7 +82,7 @@ class InterceptNavigationDelegate : public base::SupportsUserData::Data {

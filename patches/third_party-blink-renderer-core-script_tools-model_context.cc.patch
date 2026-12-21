@@ -1,8 +1,8 @@
 diff --git a/third_party/blink/renderer/core/script_tools/model_context.cc b/third_party/blink/renderer/core/script_tools/model_context.cc
-index af68de1c61949901492f4c5e1f72e0c4ed2688b7..d5ebb3e95d8253b969a53937e626c9fe5e9fdb4e 100644
+index 3457b5f04ecccd28aff92d6f47c83b5fee95a944..e08a774ac6e33699e4761e1774553fde66add8b5 100644
 --- a/third_party/blink/renderer/core/script_tools/model_context.cc
 +++ b/third_party/blink/renderer/core/script_tools/model_context.cc
-@@ -39,6 +39,7 @@
+@@ -40,6 +40,7 @@
  #include "third_party/blink/renderer/core/execution_context/execution_context.h"
  #include "third_party/blink/renderer/core/frame/local_dom_window.h"
  #include "third_party/blink/renderer/core/frame/local_frame.h"
@@ -10,7 +10,7 @@ index af68de1c61949901492f4c5e1f72e0c4ed2688b7..d5ebb3e95d8253b969a53937e626c9fe
  #include "third_party/blink/renderer/core/html/html_script_element.h"
  #include "third_party/blink/renderer/core/html/parser/html_parser_idioms.h"
  #include "third_party/blink/renderer/core/inspector/console_message.h"
-@@ -1187,6 +1188,9 @@ void ModelContext::PauseExecution() {
+@@ -1264,6 +1265,9 @@ void ModelContext::SetObservedFrameTokens(
  }
  
  void ModelContext::NotifyToolChange() {

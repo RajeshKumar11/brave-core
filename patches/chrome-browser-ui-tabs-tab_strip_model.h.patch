@@ -1,8 +1,8 @@
 diff --git a/chrome/browser/ui/tabs/tab_strip_model.h b/chrome/browser/ui/tabs/tab_strip_model.h
-index 000d12e90b27e46bbe43cbfdf08b0d42fedb9659..20df231d5b79629cf9a3360248f95efa0b57c79d 100644
+index ed8c06a5fa081dab8dbe5e308a31a78f756ca1ea..1d5fb2899d9d6a44aa09376132a02f4494196c49 100644
 --- a/chrome/browser/ui/tabs/tab_strip_model.h
 +++ b/chrome/browser/ui/tabs/tab_strip_model.h
-@@ -51,7 +51,7 @@
+@@ -50,7 +50,7 @@
  #error This file should only be included on desktop.
  #endif
  
@@ -60,7 +60,7 @@ index 000d12e90b27e46bbe43cbfdf08b0d42fedb9659..20df231d5b79629cf9a3360248f95efa
                                     int destination_index);
  
    // Updates the layout for the tabs with `split_id` and notifies observers.
-@@ -1002,7 +1002,12 @@ class TabStripModel {
+@@ -1007,7 +1007,12 @@ class TabStripModel {
    tabs::TabInterface* GetTabForWebContents(
        const content::WebContents* contents) const;
  
@@ -73,7 +73,7 @@ index 000d12e90b27e46bbe43cbfdf08b0d42fedb9659..20df231d5b79629cf9a3360248f95efa
    FRIEND_TEST_ALL_PREFIXES(TabStripModelTest, HasTabsClosedByCommand);
    FRIEND_TEST_ALL_PREFIXES(TabStripModelTest, GetSortedIndicesForTabs);
    // Temporary private API.
-@@ -1524,7 +1529,9 @@ class TabStripModel {
+@@ -1529,7 +1534,9 @@ class TabStripModel {
  
    // Determine where to shift selection after a tab or collection is closed.
    std::optional<int> DetermineNewSelectedIndex(

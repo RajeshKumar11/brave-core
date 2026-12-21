@@ -1,8 +1,8 @@
 diff --git a/chrome/browser/ui/android/tab_model/tab_model_test_helper.h b/chrome/browser/ui/android/tab_model/tab_model_test_helper.h
-index 5d110a08a87cac943a683cb625acae0500751c09..14c3500359637537bd068202ffb5bcfc7b9ccd0e 100644
+index 4e8fb8355e2ece027260d8d11dc8d04dfbbbee00..8660346f0db5bb3548efbf28348c88841817dcfc 100644
 --- a/chrome/browser/ui/android/tab_model/tab_model_test_helper.h
 +++ b/chrome/browser/ui/android/tab_model/tab_model_test_helper.h
-@@ -13,6 +13,7 @@
+@@ -12,6 +12,7 @@
  #include "base/observer_list.h"
  #include "base/scoped_observation.h"
  #include "base/sequence_checker.h"

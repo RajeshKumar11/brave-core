@@ -1,5 +1,5 @@
 diff --git a/content/browser/BUILD.gn b/content/browser/BUILD.gn
-index d027aa3273250ffc8e722cb430e0cf31e2eadd44..584e9140d001007dbf91decbb1b88e9b60532a9f 100644
+index cdfca94bfe3afd343d63ea675a57d0c4fd67bcb0..fff84991f476c6b5c592a6ee8944b57fd0dec115 100644
 --- a/content/browser/BUILD.gn
 +++ b/content/browser/BUILD.gn
 @@ -2,6 +2,7 @@
@@ -18,7 +18,7 @@ index d027aa3273250ffc8e722cb430e0cf31e2eadd44..584e9140d001007dbf91decbb1b88e9b
  
    public_deps = [
      "//base",
-@@ -2427,6 +2429,7 @@ source_set("browser") {
+@@ -2441,6 +2443,7 @@ source_set("browser") {
      "worker_host/worker_util.cc",
      "worker_host/worker_util.h",
    ]
@@ -26,7 +26,7 @@ index d027aa3273250ffc8e722cb430e0cf31e2eadd44..584e9140d001007dbf91decbb1b88e9b
  
    if (is_android) {
      sources += [
-@@ -3708,6 +3711,7 @@ group("for_content_tests") {
+@@ -3719,6 +3722,7 @@ group("for_content_tests") {
      "//content/test/*",
      "//content/web_test:web_test_browser",
    ]

@@ -1,5 +1,5 @@
 diff --git a/chrome/browser/ui/android/tab_model/tab_model_test_helper.cc b/chrome/browser/ui/android/tab_model/tab_model_test_helper.cc
-index dd785a6aee8c100c96e0130f16b19a44b44b03d7..5bd588c4037eac5a9a8b914ddc46712b5e96063f 100644
+index d3d366a4535e70e60395d610db45b4827783a369..1241b3e72ec22a8c28a36ff2343a4edefc1f2df2 100644
 --- a/chrome/browser/ui/android/tab_model/tab_model_test_helper.cc
 +++ b/chrome/browser/ui/android/tab_model/tab_model_test_helper.cc
 @@ -38,10 +38,9 @@

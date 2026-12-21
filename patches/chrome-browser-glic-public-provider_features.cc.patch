@@ -1,8 +1,8 @@
 diff --git a/chrome/browser/glic/public/provider_features.cc b/chrome/browser/glic/public/provider_features.cc
-index 91e8de05a2d69f8812ed8276190d56de82ff6ac1..9ae0efdd245c4cc12a3503843176b8e8749cd797 100644
+index 49969c0f9134265f17ec30919311eae81d497a45..108ed5911d3a9c9371c5abbfea5f659a8aa69a75 100644
 --- a/chrome/browser/glic/public/provider_features.cc
 +++ b/chrome/browser/glic/public/provider_features.cc
-@@ -71,13 +71,8 @@ PopulateSelectionInlineCueFeatureParams(const base::Feature& feature) {
+@@ -79,13 +79,8 @@ PopulateSelectionSmallChipFeatureParams(const base::Feature& feature) {
    return params;
  }
  

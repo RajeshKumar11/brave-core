@@ -1,5 +1,5 @@
 diff --git a/chrome/browser/segmentation_platform/android/home_modules_ranking_helper.cc b/chrome/browser/segmentation_platform/android/home_modules_ranking_helper.cc
-index 2d92fb22f27c48795b9f468cc28c2ccef7016c0e..e603072cb8429c0bea9bda47ed19f373f8a6aa4c 100644
+index de50b209cd78797034cc5d56ab9245a242111b38..7d277992c50c1bbf56de2469f9f5bf36cb9ee755 100644
 --- a/chrome/browser/segmentation_platform/android/home_modules_ranking_helper.cc
 +++ b/chrome/browser/segmentation_platform/android/home_modules_ranking_helper.cc
 @@ -50,6 +50,7 @@ static void JNI_HomeModulesRankingHelper_GetClassificationResult(

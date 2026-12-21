@@ -1,5 +1,5 @@
 diff --git a/components/autofill/core/browser/suggestions/suggestion.h b/components/autofill/core/browser/suggestions/suggestion.h
-index 2dd74c53c84699050e05d7baaa183f34833055bd..e4d9fa72d36688a7047ba0ad8015b04ccf9d2005 100644
+index 83baa0656a267777757eb3c92e9e8d8736f0effb..358b0b473fd3d87d87af7c60b204ec9e36121166 100644
 --- a/components/autofill/core/browser/suggestions/suggestion.h
 +++ b/components/autofill/core/browser/suggestions/suggestion.h
 @@ -676,6 +676,8 @@ struct Suggestion {

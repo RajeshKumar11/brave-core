@@ -1,8 +1,8 @@
 diff --git a/content/browser/renderer_host/render_frame_host_manager.cc b/content/browser/renderer_host/render_frame_host_manager.cc
-index 87f5c92747b521f9611a6b47d62487fff728a7e6..4f45bd2f1d1e4cbb3eec282c5098f3ba72ed3764 100644
+index 0ede3d4ddb4eae981cb5ea5a9fd68d6dc1f82b03..82e7a5235fa27c95f99c9b01a7d2fd2aaaa7d241 100644
 --- a/content/browser/renderer_host/render_frame_host_manager.cc
 +++ b/content/browser/renderer_host/render_frame_host_manager.cc
-@@ -3554,7 +3554,9 @@ RenderFrameHostManager::GetSiteInstanceForNavigation(
+@@ -3563,7 +3563,9 @@ RenderFrameHostManager::GetSiteInstanceForNavigation(
        GetNavigationController().GetBrowserContext();
    const GURL& last_successful_url = render_frame_host_->last_successful_url();
    const GURL& current_effective_url =

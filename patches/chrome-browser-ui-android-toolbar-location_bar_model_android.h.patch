@@ -1,8 +1,8 @@
 diff --git a/chrome/browser/ui/android/toolbar/location_bar_model_android.h b/chrome/browser/ui/android/toolbar/location_bar_model_android.h
-index b1f6667bd41a3f8eb9f2bea41a639cfc0a3edbfc..0940469f2c698154c89942dfeeddbfec4d1cf5a1 100644
+index 8c9b359768ee2854447d6fae67d36c69a3fa6cea..1dab887dedd9c27df87ab118aaa658d6fa1711ed 100644
 --- a/chrome/browser/ui/android/toolbar/location_bar_model_android.h
 +++ b/chrome/browser/ui/android/toolbar/location_bar_model_android.h
-@@ -17,7 +17,7 @@ class WebContents;
+@@ -16,7 +16,7 @@ class WebContents;
  }  // namespace content
  
  // Owns a LocationBarModel and provides a way for Java to interact with it.

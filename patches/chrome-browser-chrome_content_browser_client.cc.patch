@@ -1,5 +1,5 @@
 diff --git a/chrome/browser/chrome_content_browser_client.cc b/chrome/browser/chrome_content_browser_client.cc
-index 866936130dc4fa17637294fd9e30b1fbc119b5f0..a3b9d6bb3f87c785d670da30acf7b8c617a7efd0 100644
+index db617334a9ccb1b84de66f9e1b5a0ebfbda54de5..3266c1ae612d2f1f64092ba68e92f5b3bc127c50 100644
 --- a/chrome/browser/chrome_content_browser_client.cc
 +++ b/chrome/browser/chrome_content_browser_client.cc
 @@ -1128,7 +1128,7 @@ blink::mojom::AutoplayPolicy DetermineWebContentsAutoplayPolicy(
@@ -11,7 +11,7 @@ index 866936130dc4fa17637294fd9e30b1fbc119b5f0..a3b9d6bb3f87c785d670da30acf7b8c6
      const GURL& url = web_contents->GetLastCommittedURL();
  
      if (content_settings->GetContentSetting(
-@@ -7019,6 +7019,9 @@ void ChromeContentBrowserClient::AddChromeSchemeFactories(
+@@ -7036,6 +7036,9 @@ void ChromeContentBrowserClient::AddChromeSchemeFactories(
      ChromeContentBrowserClient::NonNetworkURLLoaderFactoryMap* factories) {
    Profile* profile =
        Profile::FromBrowserContext(web_contents->GetBrowserContext());
@@ -21,7 +21,7 @@ index 866936130dc4fa17637294fd9e30b1fbc119b5f0..a3b9d6bb3f87c785d670da30acf7b8c6
  #if BUILDFLAG(ENABLE_WEBUI_NTP)
    InstantService* instant_service =
        InstantServiceFactory::GetForProfile(profile);
-@@ -9559,6 +9562,7 @@ base::FilePath ChromeContentBrowserClient::GetChildProcessPath(
+@@ -9570,6 +9573,7 @@ base::FilePath ChromeContentBrowserClient::GetChildProcessPath(
  
  bool ChromeContentBrowserClient::ShouldUseFirstPartyStorageKey(
      const url::Origin& origin) {

@@ -1,8 +1,8 @@
 diff --git a/chrome/browser/policy/BUILD.gn b/chrome/browser/policy/BUILD.gn
-index cb6124bbd6181ce7a63c6c19932296bfcccd7d69..940404328ae1babeb3aadbb2c9b8210d8375b146 100644
+index 41ad7a19a6e4d84325916b264729b5afe5400478..32a5c0d682d106c86c8617455b13069f7df50ce5 100644
 --- a/chrome/browser/policy/BUILD.gn
 +++ b/chrome/browser/policy/BUILD.gn
-@@ -1443,6 +1443,7 @@ source_set("impl") {
+@@ -1466,6 +1466,7 @@ source_set("impl") {
      "//services/device/public/cpp:device_features",
      "//third_party/blink/public/common",
    ]

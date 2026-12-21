@@ -1,8 +1,8 @@
 diff --git a/content/browser/host_zoom_map_impl.cc b/content/browser/host_zoom_map_impl.cc
-index 39273b7e4f3293966d27fb0f57aaf765734d7285..5e30b5d9afe4b5b09b50cac4735cf207f521f8b8 100644
+index 3c362ba5a7a8e50283343854af35f5c5bd79e03a..fa707dfa6e7aae17acf8a01ed8d88fa8c04df080 100644
 --- a/content/browser/host_zoom_map_impl.cc
 +++ b/content/browser/host_zoom_map_impl.cc
-@@ -132,6 +132,7 @@ HostZoomMap* HostZoomMap::GetForStoragePartition(
+@@ -131,6 +131,7 @@ HostZoomMap* HostZoomMap::GetForStoragePartition(
      StoragePartition* storage_partition) {
    CHECK_CURRENTLY_ON(BrowserThread::UI, base::NotFatalUntil::M160);
    CHECK(storage_partition);

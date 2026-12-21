@@ -1,5 +1,5 @@
 diff --git a/chrome/browser/autofill/autofill_image_fetcher_factory.cc b/chrome/browser/autofill/autofill_image_fetcher_factory.cc
-index e1260ce07ec5403c35c01e3939b2f088cf072331..ac693660d9378c1e7e6856e67e7c4419590ba1a1 100644
+index 60653207ee0bf101b9af4db373429f98f677e758..0ccc49eeb17c43cf5cb93fa64f502531fa4ba8cb 100644
 --- a/chrome/browser/autofill/autofill_image_fetcher_factory.cc
 +++ b/chrome/browser/autofill/autofill_image_fetcher_factory.cc
 @@ -53,6 +53,7 @@ AutofillImageFetcherFactory::~AutofillImageFetcherFactory() = default;

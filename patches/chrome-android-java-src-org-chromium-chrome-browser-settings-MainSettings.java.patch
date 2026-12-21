@@ -1,5 +1,5 @@
 diff --git a/chrome/android/java/src/org/chromium/chrome/browser/settings/MainSettings.java b/chrome/android/java/src/org/chromium/chrome/browser/settings/MainSettings.java
-index a395bce77ec681b7a9070ac0332d834ad9fd2501..f461661055fa0828db312d2cd088fbc860e47b72 100644
+index 22c2e902bb08e148b96ce578dcffe58fbf7a9ef1..ef452d32b4f0d4956a823becea58fc3f5c48e5e5 100644
 --- a/chrome/android/java/src/org/chromium/chrome/browser/settings/MainSettings.java
 +++ b/chrome/android/java/src/org/chromium/chrome/browser/settings/MainSettings.java
 @@ -999,6 +999,7 @@ public class MainSettings extends ChromeBaseSettingsFragment

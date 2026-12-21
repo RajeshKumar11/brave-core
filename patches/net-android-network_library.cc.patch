@@ -1,8 +1,8 @@
 diff --git a/net/android/network_library.cc b/net/android/network_library.cc
-index 83dd3c6897f4f366531ac12f344b09880251d53c..0fed0330e6be0bb6633a28d03be1ecc8d4879cd9 100644
+index a5427c7923e11e085a823c61e59f420472be118b..16d0b5ada83928afb3836af0082e82feb15ce335 100644
 --- a/net/android/network_library.cc
 +++ b/net/android/network_library.cc
-@@ -164,6 +164,9 @@ bool HaveOnlyLoopbackAddresses() {
+@@ -169,6 +169,9 @@ bool HaveOnlyLoopbackAddresses() {
  }
  
  bool GetMimeTypeFromExtension(std::string_view extension, std::string* result) {

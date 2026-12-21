@@ -1,5 +1,5 @@
 diff --git a/components/omnibox/browser/actions/omnibox_action.h b/components/omnibox/browser/actions/omnibox_action.h
-index e487d0949c841c72e199b29f4fb12b1414b8f690..6211f910abcf77cb25151f12a749107af0e7dfc3 100644
+index 6c54a7d809e570ec63fc72cc29a3acaa5ec9c0c2..f045f0ea518986f761e4db783c2eeabc3cd79c81 100644
 --- a/components/omnibox/browser/actions/omnibox_action.h
 +++ b/components/omnibox/browser/actions/omnibox_action.h
 @@ -11,6 +11,8 @@
