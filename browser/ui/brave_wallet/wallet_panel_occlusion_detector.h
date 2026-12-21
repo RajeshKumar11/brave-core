@@ -107,7 +107,7 @@ class WalletPanelOcclusionDetector : public BrowserCollectionObserver,
   // Null when the panel is all of `panel_widget_`'s window.
   raw_ptr<views::View> panel_view_;
   const OcclusionChangedCallback callback_;
-  bool occluded_;
+  bool occluded_ = false;
 
   base::ScopedObservation<views::Widget, views::WidgetObserver>
       panel_widget_observation_{this};
