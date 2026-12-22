@@ -1,0 +1,22 @@
+diff --git a/media/gpu/gpu_video_encode_accelerator_factory.cc b/media/gpu/gpu_video_encode_accelerator_factory.cc
+index dcbfb02a0a..d9ea2a2c4c 100644
+--- a/media/gpu/gpu_video_encode_accelerator_factory.cc
++++ b/media/gpu/gpu_video_encode_accelerator_factory.cc
+@@ -96,9 +96,14 @@ std::unique_ptr<VideoEncodeAccelerator> CreateAndroidVEA(
+     const gpu::GpuDriverBugWorkarounds& gpu_workarounds,
+     const gpu::GPUInfo::GPUDevice&,
+     gpu::Scheduler* gpu_scheduler) {
+-  return base::WrapUnique<VideoEncodeAccelerator>(new NdkVideoEncodeAccelerator(
+-      base::SequencedTaskRunner::GetCurrentDefault(), gpu_workarounds,
+-      gpu_scheduler));
++  // NdkVideoEncodeAccelerator requires Android 10 (API 29).
++  if (__builtin_available(android 29, *)) {
++    return base::WrapUnique<VideoEncodeAccelerator>(
++        new NdkVideoEncodeAccelerator(
++            base::SequencedTaskRunner::GetCurrentDefault(), gpu_workarounds,
++            gpu_scheduler));
++  }
++  return nullptr;
+ }
+ #endif
+ 

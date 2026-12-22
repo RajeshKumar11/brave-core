@@ -1,8 +1,17 @@
 diff --git a/media/gpu/android/ndk_video_encode_accelerator.cc b/media/gpu/android/ndk_video_encode_accelerator.cc
-index dd72bf96b1..5bd0886abf 100644
+index dd72bf96b1..e7d3af48b4 100644
 --- a/media/gpu/android/ndk_video_encode_accelerator.cc
 +++ b/media/gpu/android/ndk_video_encode_accelerator.cc
-@@ -1276,8 +1276,16 @@ scoped_refptr<VideoFrame> NdkVideoEncodeAccelerator::MapSharedImage(
+@@ -2,6 +2,8 @@
+ // Use of this source code is governed by a BSD-style license that can be
+ // found in the LICENSE file.
+ 
++#pragma clang diagnostic ignored "-Wunguarded-availability"
++
+ #include "media/gpu/android/ndk_video_encode_accelerator.h"
+ 
+ #include <android/hardware_buffer.h>
+@@ -1276,8 +1278,16 @@ scoped_refptr<VideoFrame> NdkVideoEncodeAccelerator::MapSharedImage(
      case AHARDWAREBUFFER_FORMAT_Y8Cb8Cr8_420:
      case AHARDWAREBUFFER_FORMAT_YV12: {
        AHardwareBuffer_Planes planes;

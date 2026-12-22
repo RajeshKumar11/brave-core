@@ -1,0 +1,13 @@
+diff --git a/media/gpu/android/ndk_audio_encoder.cc b/media/gpu/android/ndk_audio_encoder.cc
+index be084e5db7..802057ec94 100644
+--- a/media/gpu/android/ndk_audio_encoder.cc
++++ b/media/gpu/android/ndk_audio_encoder.cc
+@@ -2,6 +2,8 @@
+ // Use of this source code is governed by a BSD-style license that can be
+ // found in the LICENSE file.
+ 
++#pragma clang diagnostic ignored "-Wunguarded-availability"
++
+ #include "media/gpu/android/ndk_audio_encoder.h"
+ 
+ #include <aaudio/AAudio.h>

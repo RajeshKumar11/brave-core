@@ -1,0 +1,13 @@
+diff --git a/media/gpu/android/ndk_media_codec_wrapper.cc b/media/gpu/android/ndk_media_codec_wrapper.cc
+index 0a6879b260..b13ee711fb 100644
+--- a/media/gpu/android/ndk_media_codec_wrapper.cc
++++ b/media/gpu/android/ndk_media_codec_wrapper.cc
+@@ -2,6 +2,8 @@
+ // Use of this source code is governed by a BSD-style license that can be
+ // found in the LICENSE file.
+ 
++#pragma clang diagnostic ignored "-Wunguarded-availability"
++
+ #include "media/gpu/android/ndk_media_codec_wrapper.h"
+ #include <media/NdkMediaCodec.h>
+ 
