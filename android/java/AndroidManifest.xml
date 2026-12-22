@@ -226,6 +226,7 @@
     android:targetActivity="org.chromium.chrome.browser.ChromeTabbedActivity"
     android:icon="@drawable/{{ icon }}"
     android:roundIcon="@drawable/{{ icon }}"
+    android:banner="@drawable/brave_tv_banner"
     android:enabled="false"
     android:exported="true">
     <property android:name="android.window.PROPERTY_SUPPORTS_MULTI_INSTANCE_SYSTEM_UI"
@@ -234,6 +235,7 @@
         <action android:name="android.intent.action.MAIN" />
         <category android:name="android.intent.category.DEFAULT" />
         <category android:name="android.intent.category.LAUNCHER" />
+        <category android:name="android.intent.category.LEANBACK_LAUNCHER" />
         <category android:name="android.intent.category.BROWSABLE" />
         <category android:name="android.intent.category.APP_BROWSER" />
         {% if channel in ['dev', 'canary', 'default'] %}
