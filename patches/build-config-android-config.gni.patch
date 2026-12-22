@@ -1,5 +1,5 @@
 diff --git a/build/config/android/config.gni b/build/config/android/config.gni
-index 7ce2564d8e592d51032286d0a6cde863c0b9bcec..9874080f82e5ebb4c5a643b3cc395164f9999090 100644
+index 7ce2564d8e592d51032286d0a6cde863c0b9bcec..74227f20139ab40b45d6f17bfe06b25bb2ae7f89 100644
 --- a/build/config/android/config.gni
 +++ b/build/config/android/config.gni
 @@ -18,6 +18,10 @@ assert(!(is_java_debug && is_official_build),
@@ -13,3 +13,12 @@ index 7ce2564d8e592d51032286d0a6cde863c0b9bcec..9874080f82e5ebb4c5a643b3cc395164
  if (is_android) {
    import("//build/config/android/channel.gni")
    import("//build/config/android/jdk.gni")
+@@ -60,7 +64,7 @@ if (is_android) {
+ 
+     # The default to use for android:minSdkVersion for targets that do
+     # not explicitly set it.
+-    default_min_sdk_version = 29
++    default_min_sdk_version = 26
+     if (is_cronet_build) {
+       # Cronet's min sdk version support policy is different from the rest of
+       # Chromium; Cronet explicitly supports older devices.

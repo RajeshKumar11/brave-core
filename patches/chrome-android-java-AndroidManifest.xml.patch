@@ -1,5 +1,5 @@
 diff --git a/chrome/android/java/AndroidManifest.xml b/chrome/android/java/AndroidManifest.xml
-index d1682586580eac50b0143401b62a69802ad26085..266d665a59ff613d06528ee39458c92663827a22 100644
+index d1682586580eac50b0143401b62a69802ad26085..ee3c712aa903d757174b1cc1a24fbb69124706e3 100644
 --- a/chrome/android/java/AndroidManifest.xml
 +++ b/chrome/android/java/AndroidManifest.xml
 @@ -62,7 +62,9 @@ by a child template that "extends" this file.
@@ -86,7 +86,23 @@ index d1682586580eac50b0143401b62a69802ad26085..266d665a59ff613d06528ee39458c926
      {% block extra_uses_permissions %}
      {% endblock %}
  
-@@ -394,6 +411,7 @@ by a child template that "extends" this file.
+@@ -194,6 +211,7 @@ by a child template that "extends" this file.
+       all applications and needs to be disabled manually.
+     -->
+     <uses-feature android:name="android.hardware.touchscreen" android:required="false" />
++    <uses-feature android:name="android.software.leanback" android:required="false" />
+ 
+     {% block extra_keyset_definitions %}
+     {% endblock %}
+@@ -221,6 +239,7 @@ by a child template that "extends" this file.
+       <application android:name="{% block application_name %}org.chromium.chrome.browser.base.SplitChromeApplication{% endblock %}"
+         android:icon="@drawable/ic_launcher"
+         android:roundIcon="@drawable/ic_launcher_round"
++        android:banner="@drawable/brave_tv_banner"
+         android:label="{% block application_label %}@string/app_name{% endblock %}"
+         android:memtagMode="async"
+         android:largeHeap="false"
+@@ -394,6 +413,7 @@ by a child template that "extends" this file.
              <intent-filter>
                  <action android:name="com.sec.android.airview.HOVER" />
              </intent-filter>
@@ -94,7 +110,23 @@ index d1682586580eac50b0143401b62a69802ad26085..266d665a59ff613d06528ee39458c926
              <meta-data android:name="android.app.searchable"
                  android:resource="@xml/searchable" />
          </activity-alias>
-@@ -1000,6 +1018,7 @@ by a child template that "extends" this file.
+@@ -669,6 +689,7 @@ by a child template that "extends" this file.
+         </activity>
+         <activity-alias android:name="com.google.android.apps.chrome.Main"
+             android:targetActivity="org.chromium.chrome.browser.ChromeTabbedActivity"
++            android:banner="@drawable/brave_tv_banner"
+             android:exported="true">
+             <property android:name="android.window.PROPERTY_SUPPORTS_MULTI_INSTANCE_SYSTEM_UI"
+                 android:value="true" />
+@@ -676,6 +697,7 @@ by a child template that "extends" this file.
+                 <action android:name="android.intent.action.MAIN" />
+                 <category android:name="android.intent.category.DEFAULT" />
+                 <category android:name="android.intent.category.LAUNCHER" />
++                <category android:name="android.intent.category.LEANBACK_LAUNCHER" />
+                 <category android:name="android.intent.category.BROWSABLE" />
+                 <category android:name="android.intent.category.APP_BROWSER" />
+                 {% if channel in ['dev', 'canary', 'default'] %}
+@@ -1000,6 +1022,7 @@ by a child template that "extends" this file.
          </service>
  
          <!-- Quick Action Search widget -->
@@ -102,7 +134,7 @@ index d1682586580eac50b0143401b62a69802ad26085..266d665a59ff613d06528ee39458c926
          <receiver
              android:name="org.chromium.chrome.browser.quickactionsearchwidget.QuickActionSearchWidgetProvider$QuickActionSearchWidgetProviderSearch"
              android:label="@string/quick_action_search_widget_title"
-@@ -1030,6 +1049,8 @@ by a child template that "extends" this file.
+@@ -1030,6 +1053,8 @@ by a child template that "extends" this file.
                  android:resource="@xml/quick_action_search_widget_dino_info" />
          </receiver>
  
@@ -111,7 +143,7 @@ index d1682586580eac50b0143401b62a69802ad26085..266d665a59ff613d06528ee39458c926
          <!-- Bookmarks widget -->
          <receiver android:name="com.google.android.apps.chrome.appwidget.bookmarks.BookmarkThumbnailWidgetProvider"
              android:label="@string/bookmark_widget_title"
-@@ -1251,7 +1272,7 @@ by a child template that "extends" this file.
+@@ -1251,7 +1276,7 @@ by a child template that "extends" this file.
  
          <service android:name="org.chromium.chrome.browser.media.MediaCaptureNotificationService"
              {% if enable_screen_capture == "true" %}
@@ -120,7 +152,7 @@ index d1682586580eac50b0143401b62a69802ad26085..266d665a59ff613d06528ee39458c926
              {% else %}
              android:foregroundServiceType="camera|microphone"
              {% endif %}
-@@ -1344,6 +1365,7 @@ by a child template that "extends" this file.
+@@ -1344,6 +1369,7 @@ by a child template that "extends" this file.
            </activity>
          {% endif %}
  

@@ -1,0 +1,22 @@
+diff --git a/chrome/browser/ui/android/desktop_site/java/src/org/chromium/chrome/browser/desktop_site/DesktopSiteUtils.java b/chrome/browser/ui/android/desktop_site/java/src/org/chromium/chrome/browser/desktop_site/DesktopSiteUtils.java
+index c7ad0c94cafb2c017ad75682949082634daa7fbd..5e26a029069f505c8a973a5445d0a34b784a06e5 100644
+--- a/chrome/browser/ui/android/desktop_site/java/src/org/chromium/chrome/browser/desktop_site/DesktopSiteUtils.java
++++ b/chrome/browser/ui/android/desktop_site/java/src/org/chromium/chrome/browser/desktop_site/DesktopSiteUtils.java
+@@ -213,6 +213,17 @@ public class DesktopSiteUtils {
+             return true;
+         }
+ 
++        // Android TV / Google TV: use desktop sites by default. An explicit per-site
++        // "Desktop site" opt-out (BLOCK) is still honored.
++        if (DeviceFormFactor.isTelevision(context)) {
++            if (url == null) return true;
++            if (WebsitePreferenceBridge.getContentSetting(
++                            profile, ContentSettingsType.REQUEST_DESKTOP_SITE, url, url)
++                    != ContentSetting.BLOCK) {
++                return true;
++            }
++        }
++
+         // If domain/global setting is enabled and window setting should not
+         // apply, override the user agent.
+         if (readRequestDesktopSiteContentSettings(profile, url)

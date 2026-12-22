@@ -1,0 +1,40 @@
+diff --git a/ui/android/java/src/org/chromium/ui/base/DeviceFormFactor.java b/ui/android/java/src/org/chromium/ui/base/DeviceFormFactor.java
+index b3bdf38196dd2f2944bab4f3600678ece50237c1..2af6f119d2db063a4f86b913a8bbbd27dc556a81 100644
+--- a/ui/android/java/src/org/chromium/ui/base/DeviceFormFactor.java
++++ b/ui/android/java/src/org/chromium/ui/base/DeviceFormFactor.java
+@@ -5,6 +5,7 @@
+ package org.chromium.ui.base;
+ 
+ import android.content.Context;
++import android.content.res.Configuration;
+ 
+ import androidx.annotation.UiThread;
+ import androidx.annotation.VisibleForTesting;
+@@ -169,7 +170,19 @@ public class DeviceFormFactor {
+      * @param context An Android context to read resources from.
+      * @return The screen width bucket the device is in (see constants at the top of this class).
+      */
++    /**
++     * @return Whether the context is running in television mode (Android TV / Google TV).
++     */
++    public static boolean isTelevision(Context context) {
++        return (context.getResources().getConfiguration().uiMode
++                        & Configuration.UI_MODE_TYPE_MASK)
++                == Configuration.UI_MODE_TYPE_TELEVISION;
++    }
++
+     private static int detectScreenWidthBucket(Context context) {
++        // Android TV reports a phone-sized width at TV densities, but it should use
++        // the tablet browser UI.
++        if (isTelevision(context)) return SCREEN_BUCKET_TABLET;
+         return context.getResources().getInteger(R.integer.min_screen_width_bucket);
+     }
+ 
+@@ -177,6 +190,7 @@ public class DeviceFormFactor {
+         ThreadUtils.assertOnUiThread();
+         Context context = windowAndroid.getContext().get();
+         if (context == null) return 0;
++        if (isTelevision(context)) return SCREEN_BUCKET_TABLET;
+         return context.getResources().getInteger(R.integer.min_screen_width_bucket);
+     }
+ 
