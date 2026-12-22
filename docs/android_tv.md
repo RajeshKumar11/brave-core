@@ -41,6 +41,12 @@ and newer, covering Android TV 8.0, 8.1 and 9.0 in addition to Android 10+.
   (for example `java.time`, `java.nio.file` and `java.util.Base64`) exist
   without core library desugaring. It is also the minimum used by Chromium-based
   Android TV products such as Google's Cobalt.
+- **Javaless child process service gated on API 29+**: Chromium's native
+  sandboxed child process service uses NDK AIDL (`libbinder_ndk`), which only
+  exists on Android 10+ and is enabled at runtime only on Android 16+. The
+  `content/app/BUILD.gn` patch excludes that service and its AIDL native
+  dependencies when `android_ndk_api_level < 29`, so the regular Java child
+  process service is used on Android 8.0-9.0.
 - **Additional compatibility guards**: see the `patches/` files added by the
   Android TV commits for framework API guards needed on Android 8.x and 9.
 

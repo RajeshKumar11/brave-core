@@ -1,0 +1,34 @@
+diff --git a/media/audio/android/aaudio_stream_wrapper.cc b/media/audio/android/aaudio_stream_wrapper.cc
+index 1239bec865..7488b55bbe 100644
+--- a/media/audio/android/aaudio_stream_wrapper.cc
++++ b/media/audio/android/aaudio_stream_wrapper.cc
+@@ -493,7 +493,10 @@ bool AAudioStreamWrapper::Open() {
+                                                    : AAUDIO_DIRECTION_OUTPUT));
+   AAudioStreamBuilder_setSampleRate(builder, params_.sample_rate());
+   AAudioStreamBuilder_setFormat(builder, AAUDIO_FORMAT_PCM_FLOAT);
+-  AAudioStreamBuilder_setUsage(builder, usage_);
++  // AAudioStreamBuilder_setUsage() requires Android 9 (API 28).
++  if (__builtin_available(android 28, *)) {
++    AAudioStreamBuilder_setUsage(builder, usage_);
++  }
+   AAudioStreamBuilder_setPerformanceMode(builder, performance_mode_);
+   if (!base::FeatureList::IsEnabled(features::kAAudioVariableSizedCallbacks)) {
+     AAudioStreamBuilder_setFramesPerDataCallback(builder,
+@@ -523,10 +526,13 @@ bool AAudioStreamWrapper::Open() {
+             ? AAUDIO_INPUT_PRESET_CAMCORDER
+             : AAUDIO_INPUT_PRESET_GENERIC;
+ 
+-    AAudioStreamBuilder_setInputPreset(
+-        builder, params_.effects() & AudioParameters::ECHO_CANCELLER
+-                     ? AAUDIO_INPUT_PRESET_VOICE_COMMUNICATION
+-                     : fallback_preset);
++    // AAudioStreamBuilder_setInputPreset() requires Android 9 (API 28).
++    if (__builtin_available(android 28, *)) {
++      AAudioStreamBuilder_setInputPreset(
++          builder, params_.effects() & AudioParameters::ECHO_CANCELLER
++                       ? AAUDIO_INPUT_PRESET_VOICE_COMMUNICATION
++                       : fallback_preset);
++    }
+   }
+ 
+   // Callbacks
