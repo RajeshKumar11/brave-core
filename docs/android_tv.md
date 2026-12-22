@@ -47,8 +47,22 @@ and newer, covering Android TV 8.0, 8.1 and 9.0 in addition to Android 10+.
   `content/app/BUILD.gn` patch excludes that service and its AIDL native
   dependencies when `android_ndk_api_level < 29`, so the regular Java child
   process service is used on Android 8.0-9.0.
-- **Additional compatibility guards**: see the `patches/` files added by the
-  Android TV commits for framework API guards needed on Android 8.x and 9.
+- **Android 8.x compatibility guards**: Chromium 160 uses a few NDK APIs that
+  were added in Android 9 (API 28) or Android 10 (API 29) without runtime
+  guards now that upstream's minimum is 29. The fork adds:
+  - `media/audio/android/aaudio_stream_wrapper.cc`: guard
+    `AAudioStreamBuilder_setUsage` and `setInputPreset` (API 28+) with
+    `__builtin_available(android 28, *)`.
+  - `gpu/command_buffer/service/shared_image/ahardwarebuffer_image_backing_factory.cc`
+    and `media/gpu/android/ndk_video_encode_accelerator.cc`: guard
+    `AHardwareBuffer_lockPlanes` (API 29+) with
+    `__builtin_available(android 29, *)`.
+  - NDK MediaCodec wrappers (`ndk_media_codec_wrapper.cc`,
+    `ndk_video_encode_accelerator.cc`, `ndk_audio_encoder.cc`) are annotated
+    `REQUIRES_ANDROID_API(29)`; they are compiled with
+    `-Wunguarded-availability` disabled and only invoked behind API 29 runtime
+    checks, so Android 8.x builds compile while Android 10+ devices still use
+    the NDK encoders.
 
 Android 6.0/7.x (API 23-25) is not supported by this build: Chromium 160 uses
 `java.util.function` (API 24+) across hundreds of files and `java.time` (API 26+)
@@ -57,35 +71,49 @@ desugaring.
 
 ## Building
 
-Follow the standard Brave build setup (Linux x86-64 build host, Node 26, pnpm 11):
+Follow the standard Brave build setup (Linux x86-64 build host, Node 26, pnpm 11).
+A full Chromium Android build needs roughly 100 GB of disk, 16+ GB of RAM and a
+machine with many cores; expect several hours for a clean build on a laptop-class
+CPU.
 
 ```sh
 pnpm run init --target_os=android --target_arch=arm64 --no-history
 ./src/build/install-build-deps.sh --android
 
 # 32-bit ARM APK for older TV sticks and boxes
-pnpm run build Static --target_os=android --target_arch=arm \
-  --target_android_output_format=apk \
-  --gn=android_static_analysis:off --gn=symbol_level:0
+script/build_android_tv.sh arm
 
 # 64-bit ARM APK for newer Android TV / Google TV devices
-pnpm run build Static --target_os=android --target_arch=arm64 \
-  --target_android_output_format=apk \
-  --gn=android_static_analysis:off --gn=symbol_level:0
+script/build_android_tv.sh arm64
 
 # x86 APK for Android TV emulators
-pnpm run build Static --target_os=android --target_arch=x86 \
+script/build_android_tv.sh x86
+```
+
+The script runs the equivalent of:
+
+```sh
+pnpm run build Static --target_os=android --target_arch=<arch> \
   --target_android_output_format=apk \
-  --gn=android_static_analysis:off --gn=symbol_level:0
+  --gn=symbol_level:0 --gn=android_static_analysis:off
 ```
 
 The APKs are written to `src/out/android_Static_<arch>/apks/` (for example
 `BraveMonoarm.apk`, `BraveMonoarm64.apk`, `BraveMonox86.apk`).
 
-If you only want the default TV-capable build without the extra flags, plain
-`pnpm run build Static --target_os=android --target_arch=arm64
---target_android_output_format=apk` works as well; the TV and minimum-SDK
-behavior is enabled by the repository patches.
+Notes:
+
+- `dcheck_always_on` defaults to true for non-official Chromium builds, which
+  enables V8 debug code and DCHECKs (slower build and runtime). The
+  `script/build_android_tv.sh` helper disables them
+  (`--gn=dcheck_always_on:false --gn=enable_expensive_dchecks:false`) for faster,
+  leaner TV builds; pass `--gn=dcheck_always_on:true` to re-enable them.
+- Building `x86` compiles V8 host tools as 32-bit Linux binaries. On Debian /
+  Ubuntu hosts install `libc6-i386 lib32stdc++6` so those tools can run.
+- If you only want the default TV-capable build without the helper script, plain
+  `pnpm run build Static --target_os=android --target_arch=arm64
+  --target_android_output_format=apk` works as well; the TV and minimum-SDK
+  behavior is enabled by the repository patches.
 
 ## Installing
 
