@@ -1,0 +1,21 @@
+diff --git a/gpu/command_buffer/service/shared_image/ahardwarebuffer_image_backing_factory.cc b/gpu/command_buffer/service/shared_image/ahardwarebuffer_image_backing_factory.cc
+index de8fe35f23..ecba0da2e1 100644
+--- a/gpu/command_buffer/service/shared_image/ahardwarebuffer_image_backing_factory.cc
++++ b/gpu/command_buffer/service/shared_image/ahardwarebuffer_image_backing_factory.cc
+@@ -1609,8 +1609,14 @@ bool AHardwareBufferImageBackingFactory::CopyNativeBufferToSharedMemoryAsync(
+   const uint64_t cpu_read_usage =
+       desc.usage & (AHARDWAREBUFFER_USAGE_CPU_READ_RARELY |
+                     AHARDWAREBUFFER_USAGE_CPU_READ_OFTEN);
+-  int ret = AHardwareBuffer_lockPlanes(hardware_buffer, cpu_read_usage, fence,
+-                                       nullptr, &planes);
++  // AHardwareBuffer_lockPlanes() requires Android 10 (API 29).
++  int ret;
++  if (__builtin_available(android 29, *)) {
++    ret = AHardwareBuffer_lockPlanes(hardware_buffer, cpu_read_usage, fence,
++                                     nullptr, &planes);
++  } else {
++    return false;
++  }
+   if (ret != 0) {
+     return false;
+   }

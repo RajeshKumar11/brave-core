@@ -1,0 +1,23 @@
+diff --git a/media/gpu/android/ndk_video_encode_accelerator.cc b/media/gpu/android/ndk_video_encode_accelerator.cc
+index dd72bf96b1..5bd0886abf 100644
+--- a/media/gpu/android/ndk_video_encode_accelerator.cc
++++ b/media/gpu/android/ndk_video_encode_accelerator.cc
+@@ -1276,8 +1276,16 @@ scoped_refptr<VideoFrame> NdkVideoEncodeAccelerator::MapSharedImage(
+     case AHARDWAREBUFFER_FORMAT_Y8Cb8Cr8_420:
+     case AHARDWAREBUFFER_FORMAT_YV12: {
+       AHardwareBuffer_Planes planes;
+-      int32_t status = AHardwareBuffer_lockPlanes(
+-          ahb, AHARDWAREBUFFER_USAGE_CPU_READ_OFTEN, -1, nullptr, &planes);
++      // AHardwareBuffer_lockPlanes() requires Android 10 (API 29).
++      int32_t status;
++      if (__builtin_available(android 29, *)) {
++        status = AHardwareBuffer_lockPlanes(
++            ahb, AHARDWAREBUFFER_USAGE_CPU_READ_OFTEN, -1, nullptr, &planes);
++      } else {
++        NotifyErrorStatus({EncoderStatus::Codes::kUnsupportedFrameFormat,
++                           "AHardwareBuffer_lockPlanes requires Android 10"});
++        return nullptr;
++      }
+       if (status != 0) {
+         NotifyErrorStatus({EncoderStatus::Codes::kSystemAPICallError,
+                            "Failed to lock AHardwareBuffer planes"});
