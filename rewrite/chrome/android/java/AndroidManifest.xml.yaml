@@ -174,3 +174,44 @@ substitutions:
       replace: |-
         \1{% include "//brave/android/java/AndroidManifest.xml" %}
         \1\2
+
+  - description: |-
+      Declare Android TV's Leanback feature as optional.
+
+      Allows the APK to install on Android TV / Google TV devices without a
+      touchscreen, while keeping phones and tablets compatible.
+    regex:
+      re_pattern:
+        '^([ \t]*)(<uses-feature android:name="android\.hardware\.touchscreen"
+        android:required="false"\s*/>)$'
+      re_flags: [MULTILINE]
+      replace: |-
+        \1\2
+        \1<uses-feature android:name="android.software.leanback" android:required="false" />
+
+  - description: |-
+      Set Brave's Android TV launcher banner on the application.
+    regex:
+      re_pattern: '^([ \t]*)(android:roundIcon="@drawable/ic_launcher_round")$'
+      re_flags: [MULTILINE]
+      replace: |-
+        \1\2
+        \1android:banner="@drawable/brave_tv_banner"
+
+  - description: |-
+      Use Brave's Android TV banner for the main launcher alias.
+    regex:
+      re_pattern:
+        '(<activity-alias android:name="com\.google\.android\.apps\.chrome\.Main"\n\s+android:targetActivity="org\.chromium\.chrome\.browser\.ChromeTabbedActivity"\n)'
+      replace: |
+        \1            android:banner="@drawable/brave_tv_banner"
+
+  - description: |-
+      Expose the main Brave launcher alias in the Android TV Leanback launcher.
+    regex:
+      re_pattern:
+        '(<activity-alias android:name="com\.google\.android\.apps\.chrome\.Main".*?<category
+        android:name="android\.intent\.category\.LAUNCHER"\s*/>\n)'
+      re_flags: [DOTALL]
+      replace: |
+        \1                <category android:name="android.intent.category.LEANBACK_LAUNCHER" />

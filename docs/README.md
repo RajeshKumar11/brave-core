@@ -23,6 +23,8 @@ resources outside this repository, go to:
 
 - [Claude Code Skills](claude_code_skills.md) - Slash commands for automating
   common development tasks (commit, review, preflight, CI, and more).
+- [Android TV and older Android builds](android_tv.md) - Leanback launcher,
+  D-pad spatial navigation, desktop sites and Android 8.0+ support.
 
 ### Security and Privacy
 

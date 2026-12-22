@@ -50,3 +50,18 @@ substitutions:
         \{\s+WebContentsView\* new_view)'
       replace: |-
         if (!params.opener_suppressed && !params.no_javascript_access) {\1
+
+  - description: |-
+      Enable Blink spatial navigation on Android TV.
+
+      TV remotes provide a D-pad rather than touch input, so directional keys
+      should move focus between links, buttons and form controls in web pages.
+    regex:
+      re_pattern:
+        '(  prefs\.spatial_navigation_enabled =\s*command_line\.HasSwitch\(switches::kEnableSpatialNavigation\);\n)'
+      replace: |-
+        \1#if BUILDFLAG(IS_ANDROID)
+          if (base::android::device_info::is_tv()) {
+            prefs.spatial_navigation_enabled = true;
+          }
+        #endif

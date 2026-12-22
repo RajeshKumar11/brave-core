@@ -14,3 +14,15 @@ substitutions:
         if (is_android || is_robolectric) {
           import("//brave/build/android/config.gni")
         }
+
+  - description: |-
+      Lower the minimum supported Android version for Android TV builds.
+
+      Upstream requires Android 10 (API 29), while many Android TV devices are
+      still on Android 8.0 (API 26) or 9 (API 28). API 26 is the lowest version
+      where the Java library APIs used by Chromium's Android code (java.time,
+      java.nio.file and java.util.Base64) are available without core library
+      desugaring.
+    regex:
+      pattern: 'default_min_sdk_version = 29'
+      replace: 'default_min_sdk_version = 26'
